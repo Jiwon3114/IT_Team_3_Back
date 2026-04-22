@@ -1,0 +1,42 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.5' // 🌟 안정적인 3.x 버전으로 수정
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.example.nachajeong'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 1. Web & JPA (기존 유지)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // 🌟 2. MyBatis (새로 추가!)
+    // 이 내용이 있어야 네가 찾던 XML 매퍼 파일을 사용할 수 있어.
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'
+
+    // 3. Database (MariaDB 전용)
+    runtimeOnly 'org.mariadb.jdbc:mariadb-java-client'
+
+    // 4. Lombok (기존 유지)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 5. Test (기존 유지)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
